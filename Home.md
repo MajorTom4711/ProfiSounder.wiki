@@ -1,1 +1,13 @@
-Welcome to the ProfiSounder wiki!
+# Welcome to the ProfiSounder wiki!
+
+ProfiSounder is a little java-based tool that plays soundfiles depending on the (virtual) socket states contolled by a [GHL Profilux 3 ex](https://aquariumcomputer.com) or later controller with network connection, for instance, during simulated thunderstorms, rainy days or just as an audio feedback. 
+
+## Requirements
+
+The tool should(!) run on any computer or embedded system that has a Java runtime environment of at least version 1.7 installed. I has been tested on Microsoft Windows 7, 64 bit and (briefly) on a Raspberry Pi, Model B. Experiences with other environments are very welcome. In detail, the requirements are:
+
+* Properly installed Java Runtime Environment (https://www.java.com/de/download/) or JDK, version 1.7 or later
+* [GHL Profilux 3](https://aquariumcomputer.com) or later connected to your local network
+
+## Usage
+
