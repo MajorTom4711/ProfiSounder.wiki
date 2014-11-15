@@ -17,5 +17,7 @@ No soundfiles are included in the release. In the subfolder "sounds", a text fil
 
 * uncompressed audio files (wav, au, aiff), which is the recommended format if there are resource limitations (embedded platforms) or the "loopCount" option is used, see [[Configuration]]
 * compressed audio via third party libraries included in the release (see ProfiSounder_lib\LICENSES for license information) 
-** mp3
-** Vorbis (Ogg Vorbis)
+  * mp3
+  * Vorbis (Ogg Vorbis)
+
+I recommend software like [Audacity](audacity.sourceforge.net/) for editing sound files, e.g., remove unwanted passages, or convert them to other formats
