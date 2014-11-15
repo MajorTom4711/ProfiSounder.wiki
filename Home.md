@@ -15,7 +15,7 @@ The tool should(!) run on any computer or embedded system that has a Java runtim
 
 No soundfiles are included in the release. In the subfolder "sounds", a text file ist provided that points to some free sound databases. Supported formats are:
 
-* uncompressed audio files (wav, au, aiff), which is the recommended format if the "loopCount" option is used, see [Configuration]
+* uncompressed audio files (wav, au, aiff), which is the recommended format if there are resource limitations (embedded platforms) or the "loopCount" option is used, see [[Configuration]]
 * compressed audio via third party libraries included in the release (see ProfiSounder_lib\LICENSES for license information) 
 ** mp3
 ** Vorbis (Ogg Vorbis)
