@@ -10,26 +10,10 @@ The general structure of the file is shown below:
 	<switchStateProvider>
 		<netPollerOld profiluxAddress="http://192.168.0.200" />
 	</switchStateProvider>
-	<switch samplingRateHigh="500" switchNumber="1">
-		<onStateChanged previousState="LOW">
-			<setVolumeSwitch fadeDuration="40000" switchNumber="3" volume="0.6" />
-		</onStateChanged>
-		<onStateChanged previousState="HIGH">
-			<setVolumeSwitch fadeDuration="40000" switchNumber="3" volume="0.1" />
-		</onStateChanged>
-	</switch>
-	<switch switchNumber="2">
+	<switch switchNumber="1">
 		<onStateChanged previousState="HIGH" durationToMS="3000" oneOfAction="true">
 			<playSound soundFile="sounds/Thunder_04.wav" />
 		</onStateChanged>
-	</switch>
-	<switch switchNumber="3">
-		<onStateIs currentState="HIGH" skipActionIfActive="false">
-			<playSound fadeInDuration="60000" loopCount="-1" volume="0.1" soundFile="sounds/Rain.mp3" />
-		</onStateIs>
-		<onStateIs currentState="LOW" skipActionIfActive="false">
-			<stopSwitchSounds fadeOutDuration="60000" switchNumber="3" />
-		</onStateIs>
 	</switch>
 </sounderConfig>
 ```
