@@ -1,4 +1,4 @@
 [[Home|Home]]
 * [[Configuration|Configuration]]
-* [[Environment|Environment]]
+* [[Environments|Environments]]
 * [[FAQ|FAQ]]
