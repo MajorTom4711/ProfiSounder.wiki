@@ -37,4 +37,5 @@ points to the range of switches you are interested in. Possible values are "S1_S
 
 ## netPoller, gpioProvider, gpioProviderNoRoot
 > NOT supported
+
 Briefly, _netPoller_ relies on a new method of switch sampling introduced recently by GHL, but it should not be used because of performance reasons (slow and most likely causes high load for the Profilux). _gpioProvider..._ use the _wiringPi_ library to provide GPIO inputs of the Raspberry pi as "switches". This is currently in testing.
