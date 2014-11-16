@@ -4,7 +4,7 @@ ProfiSounder is a little java-based tool that plays soundfiles depending on the 
 
 It also works for switches that are not physically connected to anything (PAB bar, dosing station etc.), they just have to be assigned to a desired function in the GHL Control Center.
 
-**Remember this is an early version! Bugs (especially in checking the validity of the "config.xml" file described later). Weird behaviour might occur :-)**
+**Remember this is an early version! Bugs (especially in checking the validity of the "config.xml" file described later) included. Weird behaviour might occur :-)**
 
 ## Requirements
 
