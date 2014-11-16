@@ -21,7 +21,7 @@ The general structure of the file is shown below:
 
 The first two lines of the file ("<?xml version..." and "<sounderConfig...") must not be changed except for the attribute _defaultSampleRate_. This indicates how often the tool queries Profilux for changes. It is given in Milliseconds (so, 5000 means 5 seconds) and should not be set too low to minimize the load for the Profilux computer. 5 seconds should suffice for everything besides thunder sounds, see below. Allowed values are between 500 (half a second) and 3600000 (1 hour).
 
-## switchStateProvider
+## Switch state provider
 
 The next section, enclosed in the <switchStateProvider> tags, configures the method how the current switch states are aquired. Currently, the only fully supported mehtod is _netPollerOld_. In the following, the methods and neccesary parameters are outlined. Only one provider is allowed in a config file!
 
@@ -43,7 +43,7 @@ points to the range of switches you are interested in. Possible values are "S1_S
 
 Briefly, _netPoller_ relies on a new method of switch sampling introduced recently by GHL, but it should not be used because of performance reasons (slow and most likely causes high load for the Profilux). _gpioProvider..._ use the _wiringPi_ library to provide GPIO inputs of the Raspberry pi as "switches". This is currently in testing.
 
-## switch
+## Switch
 
 One of these groups is required for every switch you want to observe. The parameter _switchNumber_ points to the respective Profilux switch and is required. The attributes _samplingRateLow_ and _samplingRateHigh_ will override the default sampling rate of the tool when set to values greater than 0 if the switch is off (...low) or on (...high) respectively. The sampling rate will be reset to default once the switch changes to the other state (unless both attributes are used). Permitted positive values: see defaultSamplingRate. Nothing is changed if they are omitted or set to negative values. If several observed switches change their values on the same time, the order of processing can be influnced by setting the optional numerical attribute _order_, smaller numbers are processed first. Example:
 
@@ -56,4 +56,41 @@ One of these groups is required for every switch you want to observe. The parame
     ...
 </switch>
 ...
+```
+
+## state changes
+
+>TBD
+
+## actions
+
+>TBD
+
+## Examples
+
+### Minimal Thunderstorm
+
+Below is a minimal example for thunderstorm sounds. It assumes that you set switch 20 in Profilux (PL) to function "thunderstorm" and switch 21 to "thunder". Two switches are highly recommended to provide timely thunder sound after "flashes" and not to miss some, i.e., high sampling rate while switch 20 is on and to not stress the PL with two many requests otherwise (default 5 seconds).
+
+After "flashes", the tool will play back a random thunder sound, choosing another on if the selected one is still playing. In this example it is assumed that the audio files "...wav" are located in the "sounds" subfolder
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"  ?>
+<sounderConfig defaultSampleRate="5000" xmlns:xi="http://www.w3.org/2001/XInclude" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="config_schema.xsd">
+	<switchStateProvider>
+		<netPollerOld profiluxAddress="http://192.168.0.200" />
+	</switchStateProvider>
+	<switch samplingRateHigh="500" switchNumber="20">
+	</switch>
+	<switch switchNumber="12">
+		<onStateChanged previousState="HIGH" oneOfAction="true">
+			<playSound soundFile="sounds/Thunder_04.wav" />
+			<playSound fadeInDuration="0" loopCount="0" volume="1" soundFile="sounds/Thunder_01.wav" />
+			<playSound fadeInDuration="0" loopCount="0" volume="1" soundFile="sounds/Thunder_02.wav" />
+			<playSound fadeInDuration="0" loopCount="0" volume="1" soundFile="sounds/Thunder_03.wav" />
+			<playSound fadeInDuration="0" loopCount="0" volume="1" soundFile="sounds/Thunder_04_01.wav" />
+			<playSound fadeInDuration="0" loopCount="0" volume="1" soundFile="sounds/Thunder_05.wav" />
+		</onStateChanged>
+	</switch>
+</sounderConfig>
 ```
