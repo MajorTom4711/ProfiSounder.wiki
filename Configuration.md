@@ -1,7 +1,8 @@
 # Configuration file (config.xml)
 
-Before starting the application, the file "config.xml" located in the main application folder has to be edited according to your environment and needs. The file supplied in the release zip file is just for demonstration purposes (in fact, it shows my setup ;-)). Examples of configurations are given at the bottom of this page. By using the included schema file "config_schema.xsd", the config can be checked for validity.
+Before starting the application, the file "config.xml" located in the main application folder has to be edited according to your environment and needs. The file supplied in the release zip file is just for demonstration purposes (in fact, it shows my setup ;-)). By using the included schema file "config_schema.xsd", the config can be checked for validity.
 
+ Examples of configurations are given at the bottom of this page.
 The general structure of the file is shown below:
 
 ```xml
