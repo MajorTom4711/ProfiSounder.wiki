@@ -22,7 +22,7 @@ The first two lines of the file ("<?xml version..." and "<sounderConfig...") mus
 
 ## switchStateProvider
 
-The next section, enclosed in the <switchStateProvider> tags, configures the method how the current switch states are aquired. Currently, the only fully supported mehtod is _netPollerOld_. In the following, the methods and neccesary parameters are outlined.
+The next section, enclosed in the <switchStateProvider> tags, configures the method how the current switch states are aquired. Currently, the only fully supported mehtod is _netPollerOld_. In the following, the methods and neccesary parameters are outlined. Only one provider is allowed in a config file!
 
 ### netPollerOld
 
@@ -35,7 +35,11 @@ points to the range of switches you are interested in. Possible values are "S1_S
 </switchStateProvider>
 ```
 
-## netPoller, gpioProvider, gpioProviderNoRoot
+### netPoller, gpioProvider, gpioProviderNoRoot
 > NOT supported
 
 Briefly, _netPoller_ relies on a new method of switch sampling introduced recently by GHL, but it should not be used because of performance reasons (slow and most likely causes high load for the Profilux). _gpioProvider..._ use the _wiringPi_ library to provide GPIO inputs of the Raspberry pi as "switches". This is currently in testing.
+
+## switch
+
+One of these groups is required for every switch you want 
