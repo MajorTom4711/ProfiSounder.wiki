@@ -15,7 +15,9 @@ Download the Profisounder.zip available in the [Release](https://github.com/Majo
 
 Once configured, the application is started by double clicking the file "ProfiSounder.jar" or, in command line based environments, changing to the selected folder and executing "java -jar ProfiSounder.jar". In desktop environment, it registers a Notification (Tray, Status) symbol. This offers a context menu providing access to a simple Dialog where some basic settings like global volume or mute settings can be changed.
 
-Further hints and tips regarding different operating systems will be collected on the [[Environments]] page
+> NOTE: If the file config.xml contains errors, e.g., missing sound files, the tool will most likely quit right after start, hopefully accompanied with an appropriate error message ;-)
+
+Further hints and tips regarding different operating systems will be collected on the [[Environments]] page.
 
 ## Sounds
 
