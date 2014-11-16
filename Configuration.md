@@ -82,7 +82,7 @@ After "flashes", the tool will play back a random thunder sound, choosing anothe
 	</switchStateProvider>
 	<switch samplingRateHigh="500" switchNumber="20">
 	</switch>
-	<switch switchNumber="12">
+	<switch switchNumber="21">
 		<onStateChanged previousState="HIGH" oneOfAction="true">
 			<playSound soundFile="sounds/Thunder_04.wav" />
 			<playSound soundFile="sounds/Thunder_01.wav" />
@@ -96,7 +96,7 @@ After "flashes", the tool will play back a random thunder sound, choosing anothe
 ```
 ### Thunderstorm with background
 
-Thhe example above can be extended with a looping "background" Rainfall / -storm etc. sound that is slowly fading in when the thunderstorm starts and faded out once it stops. For this purpose, the entry for switch 20 must be adapted, everything else stays the same. Looping endlessly is achieved by setting _loopCount_ attribute to a value smaller than 0. With this, it loops until it is actively stopped.
+The example above can be extended with a looping "background" Rainfall / -storm etc. sound that is slowly fading in (during one minute) when the thunderstorm starts and faded out once it stops. For this purpose, the entry for switch 20 must be adapted, everything else stays the same. Looping endlessly is achieved by setting _loopCount_ attribute to a value smaller than 0. With this, it loops until it is actively stopped.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"  ?>
@@ -112,7 +112,7 @@ Thhe example above can be extended with a looping "background" Rainfall / -storm
 			<stopSwitchSounds fadeOutDuration="60000" switchNumber="20" />
 		</onStateIs>
 	</switch>
-	<switch switchNumber="12">
+	<switch switchNumber="21">
 		<onStateChanged previousState="HIGH" oneOfAction="true">
 			<playSound soundFile="sounds/Thunder_04.wav" />
 			<playSound soundFile="sounds/Thunder_01.wav" />
@@ -124,3 +124,9 @@ Thhe example above can be extended with a looping "background" Rainfall / -storm
 	</switch>
 </sounderConfig>
 ```
+
+### Extended
+
+The example delivered within the relese zip file extends the ones above by using different sets of thunder sound files for different lengths of flash series delivered by the PL (switch 2) as well as fading the volume of a background sound depending on the state of switch 1 to be more intense during a Thunderstorm. This background sound itself is toggled by the state of switch 3 (timer based pump control for a water stream).
+
+Feel free to experiment ;-)
