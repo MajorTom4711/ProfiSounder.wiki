@@ -13,6 +13,10 @@ The tool should(!) run on any computer or embedded system that has a Java runtim
 
 Download the Profisounder.zip available in the [Release](https://github.com/MajorTom4711/ProfiSounder/releases) section and unzip it to a place on your harddisk where the tool has write access (a config.ini is written as well as log files under the "logs" subfolder). Prior to start, some sound samples are needed as they are not included as mentioned in the "Sounds" section. In addition, the file "config.xml" must be correctly configured as described in detail on the [[Configuration]] page.
 
+Once configured, the application is started by double clicking the file "ProfiSounder.jar" or, in command line based environments, changing to the selected folder and executing "java -jar ProfiSounder.jar". In desktop environment, it registers a Notification (Tray, Status) symbol. This offers a context menu providing access to a simple Dialog where some basic settings like global volume or mute settings can be changed.
+
+Further hints and tips regarding different operating systems will be collected on the [[Environments]] page
+
 ## Sounds
 
 No soundfiles are included in the release. In the subfolder "sounds" that is included in the [Release](https://github.com/MajorTom4711/ProfiSounder/releases) Profisounder.zip file, a text file ist provided that points to some free sound databases. Supported formats are:
