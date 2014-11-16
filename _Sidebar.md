@@ -1,4 +1,4 @@
 [[Home|Home]]
-* [[Configuration|Configuration]]
+* [[Configuration file (config.xml)|Configuration]]
 * [[Environments|Environments]]
 * [[FAQ|FAQ]]
