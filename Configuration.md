@@ -94,3 +94,33 @@ After "flashes", the tool will play back a random thunder sound, choosing anothe
 	</switch>
 </sounderConfig>
 ```
+### Thunderstorm with background
+
+Thhe example above can be extended with a looping "background" Rainfall / -storm etc. sound that is slowly fading in when the thunderstorm starts and faded out once it stops. For this purpose, the entry for switch 20 must be adapted, everything else stays the same. Looping endlessly is achieved by setting _loopCount_ attribute to a value smaller than 0. With this, it loops until it is actively stopped.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"  ?>
+<sounderConfig defaultSampleRate="5000" xmlns:xi="http://www.w3.org/2001/XInclude" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="config_schema.xsd">
+	<switchStateProvider>
+		<netPollerOld profiluxAddress="http://192.168.0.200" />
+	</switchStateProvider>
+	<switch samplingRateHigh="500" switchNumber="20">
+		<onStateIs currentState="HIGH" skipActionIfActive="false">
+			<playSound fadeInDuration="60000" loopCount="-1" volume="0.5" soundFile="sounds/Rain.wav" />
+		</onStateIs>
+		<onStateIs currentState="LOW" skipActionIfActive="false">
+			<stopSwitchSounds fadeOutDuration="60000" switchNumber="20" />
+		</onStateIs>
+	</switch>
+	<switch switchNumber="12">
+		<onStateChanged previousState="HIGH" oneOfAction="true">
+			<playSound soundFile="sounds/Thunder_04.wav" />
+			<playSound soundFile="sounds/Thunder_01.wav" />
+			<playSound soundFile="sounds/Thunder_02.wav" />
+			<playSound soundFile="sounds/Thunder_03.wav" />
+			<playSound soundFile="sounds/Thunder_04_01.wav" />
+			<playSound soundFile="sounds/Thunder_05.wav" />
+		</onStateChanged>
+	</switch>
+</sounderConfig>
+```
