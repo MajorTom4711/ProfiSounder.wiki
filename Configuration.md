@@ -17,3 +17,11 @@ The general structure of the file is shown below:
 	</switch>
 </sounderConfig>
 ```
+
+The first two lines of the file ("<?xml version..." and "<sounderConfig...") must not be changed except for the attribute _defaultSampleRate_. This indicates how often the tool queries Profilux for changes. It is given in Milliseconds (so, 5000 means 5 seconds) and should not be set too low to minimize the load for the Profilux computer. 5 seconds should suffice for everything besides thunder sounds, see below.
+
+The next section, enclosed in the <switchStateProvider> tags, configures the method how the current switch states are aquired. Currently, the only fully supported mehtod is _netPollerOld_. In the following table, the methods and neccesary parameters are outlined.
+
+method  | parameter | possible values | can be omitted? | example | notes
+------- | --------- | --------------- | ----------------| --------| -----
+netPollerOld | profiluxAddress | "http://..." | NO | profiluxAddress = "http://192.168.0.200" | Address can be obtained by using a web browser and accessing the Profilux Web Interface
