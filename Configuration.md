@@ -1,6 +1,6 @@
 # Configuration file (config.xml)
 
-Before starting the application, the file "config.xml" located in the main application folder has to be configured according to your environment and needs. The file supplied in the release zip file is just for demonstration purposes (in fact, it shows my setup ;-)). Examples of configurations are given at the bottom of this page.
+Before starting the application, the file "config.xml" located in the main application folder has to be edited according to your environment and needs. The file supplied in the release zip file is just for demonstration purposes (in fact, it shows my setup ;-)). Examples of configurations are given at the bottom of this page. By using the included schema file "config_schema.xsd", the config can be checked for validity.
 
 The general structure of the file is shown below:
 
@@ -20,8 +20,15 @@ The general structure of the file is shown below:
 
 The first two lines of the file ("<?xml version..." and "<sounderConfig...") must not be changed except for the attribute _defaultSampleRate_. This indicates how often the tool queries Profilux for changes. It is given in Milliseconds (so, 5000 means 5 seconds) and should not be set too low to minimize the load for the Profilux computer. 5 seconds should suffice for everything besides thunder sounds, see below.
 
-The next section, enclosed in the <switchStateProvider> tags, configures the method how the current switch states are aquired. Currently, the only fully supported mehtod is _netPollerOld_. In the following table, the methods and neccesary parameters are outlined.
+The next section, enclosed in the <switchStateProvider> tags, configures the method how the current switch states are aquired. Currently, the only fully supported mehtod is _netPollerOld_. In the following, the methods and neccesary parameters are outlined.
 
-method  | parameter | possible values | can be omitted? | example | notes
-------- | --------- | --------------- | ----------------| --------| -----
-netPollerOld | profiluxAddress | "http://..." | NO | profiluxAddress = "http://192.168.0.200" | Address can be obtained by using a web browser and accessing the Profilux Web Interface
+### netPollerOld
+
+Requires the parameter _profiluxAddress _ that can be obtained by using a web browser, accessing the Profilux Web Interface and noting the address displayed in the address bar of the browser. The parameter _switchGroup_
+points to the range of switches you are interested in. Possible values are "S1_S24" (switches 1 to 24), "S25_S49" and "S50_S74" (Note that the Profilux only supports 64 switches, so the last setting is not fully usable). It defaults to "S1_S24" if omitted. Example:
+
+```xml
+<switchStateProvider>
+    <netPollerOld profiluxAddress="http://192.168.0.200" switchGroup="S1_S24"/>
+</switchStateProvider>
+```
