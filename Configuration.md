@@ -18,7 +18,7 @@ The general structure of the file is shown below:
 </sounderConfig>
 ```
 
-The first two lines of the file ("<?xml version..." and "<sounderConfig...") must not be changed except for the attribute _defaultSampleRate_. This indicates how often the tool queries Profilux for changes. It is given in Milliseconds (so, 5000 means 5 seconds) and should not be set too low to minimize the load for the Profilux computer. 5 seconds should suffice for everything besides thunder sounds, see below.
+The first two lines of the file ("<?xml version..." and "<sounderConfig...") must not be changed except for the attribute _defaultSampleRate_. This indicates how often the tool queries Profilux for changes. It is given in Milliseconds (so, 5000 means 5 seconds) and should not be set too low to minimize the load for the Profilux computer. 5 seconds should suffice for everything besides thunder sounds, see below. Allowed values are between 500 (half a second) and 3600000 (1 hour).
 
 ## switchStateProvider
 
@@ -30,9 +30,11 @@ Requires the parameter _profiluxAddress_ that can be obtained by using a web bro
 points to the range of switches you are interested in. Possible values are "S1_S24" (switches 1 to 24), "S25_S49" and "S50_S74" (Note that the Profilux only supports 64 switches, so the last setting is not fully usable). It defaults to "S1_S24" if omitted. Only one of the groups can be used at the moment! Example:
 
 ```xml
+...
 <switchStateProvider>
     <netPollerOld profiluxAddress="http://192.168.0.200" switchGroup="S1_S24"/>
 </switchStateProvider>
+...
 ```
 
 ### netPoller, gpioProvider, gpioProviderNoRoot
@@ -42,4 +44,15 @@ Briefly, _netPoller_ relies on a new method of switch sampling introduced recent
 
 ## switch
 
-One of these groups is required for every switch you want to observe. The parameter _switchNumber_ points to the respective Profilux switch and is required. 
+One of these groups is required for every switch you want to observe. The parameter _switchNumber_ points to the respective Profilux switch and is required. The attributes _samplingRateLow_ and _samplingRateHigh_ will override the default sampling rate of the tool when set to values greater than 0 if the switch is off (...low) or on (...high) respectively. The sampling rate will be reset to default once the switch changes to the other state (unless both attributes are used). Permitted positive values: see defaultSamplingRate. Nothing is changed if they are omitted or set to negative values. If several observed switches change their values on the same time, the order of processing can be influnced by setting the optional numerical attribute _order_, smaller numbers are processed first. Example:
+
+```xml
+...
+<switch samplingRateHigh="500" switchNumber="1">
+    ...
+</switch>
+<switch samplingRateHigh="500" switchNumber="2">
+    ...
+</switch>
+...
+```
