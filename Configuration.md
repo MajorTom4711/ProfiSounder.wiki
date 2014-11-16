@@ -127,6 +127,6 @@ The example above can be extended with a looping "background" Rainfall / -storm 
 
 ### Extended
 
-The example delivered within the relese zip file extends the ones above by using different sets of thunder sound files for different lengths of flash series delivered by the PL (switch 2) as well as fading the volume of a background sound depending on the state of switch 1 to be more intense during a Thunderstorm. This background sound itself is toggled by the state of switch 3 (timer based pump control for a water stream).
+The example delivered within the release zip file extends the ones above by using different sets of thunder sound files for different lengths of flash series delivered by the PL (switch 2) as well as fading the volume of a background sound depending on the state of switch 1 to be more intense during a Thunderstorm. This background sound itself is toggled by the state of switch 3 (timer based pump control for a water stream).
 
 Feel free to experiment ;-)
