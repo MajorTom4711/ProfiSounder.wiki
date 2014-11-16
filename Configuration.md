@@ -23,7 +23,7 @@ The first two lines of the file ("<?xml version..." and "<sounderConfig...") mus
 
 ## Switch state provider
 
-The next section, enclosed in the <switchStateProvider> tags, configures the method how the current switch states are aquired. Currently, the only fully supported mehtod is _netPollerOld_. In the following, the methods and neccesary parameters are outlined. Only one provider is allowed in a config file!
+The next section, enclosed in the _switchStateProvider_ tags, configures the method how the current switch states are aquired. Currently, the only fully supported mehtod is _netPollerOld_. In the following, the methods and neccesary parameters are outlined. Only one provider is allowed in a config file!
 
 ### netPollerOld
 
