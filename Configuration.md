@@ -85,11 +85,11 @@ After "flashes", the tool will play back a random thunder sound, choosing anothe
 	<switch switchNumber="12">
 		<onStateChanged previousState="HIGH" oneOfAction="true">
 			<playSound soundFile="sounds/Thunder_04.wav" />
-			<playSound fadeInDuration="0" loopCount="0" volume="1" soundFile="sounds/Thunder_01.wav" />
-			<playSound fadeInDuration="0" loopCount="0" volume="1" soundFile="sounds/Thunder_02.wav" />
-			<playSound fadeInDuration="0" loopCount="0" volume="1" soundFile="sounds/Thunder_03.wav" />
-			<playSound fadeInDuration="0" loopCount="0" volume="1" soundFile="sounds/Thunder_04_01.wav" />
-			<playSound fadeInDuration="0" loopCount="0" volume="1" soundFile="sounds/Thunder_05.wav" />
+			<playSound soundFile="sounds/Thunder_01.wav" />
+			<playSound soundFile="sounds/Thunder_02.wav" />
+			<playSound soundFile="sounds/Thunder_03.wav" />
+			<playSound soundFile="sounds/Thunder_04_01.wav" />
+			<playSound soundFile="sounds/Thunder_05.wav" />
 		</onStateChanged>
 	</switch>
 </sounderConfig>
