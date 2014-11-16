@@ -20,15 +20,21 @@ The general structure of the file is shown below:
 
 The first two lines of the file ("<?xml version..." and "<sounderConfig...") must not be changed except for the attribute _defaultSampleRate_. This indicates how often the tool queries Profilux for changes. It is given in Milliseconds (so, 5000 means 5 seconds) and should not be set too low to minimize the load for the Profilux computer. 5 seconds should suffice for everything besides thunder sounds, see below.
 
+## switchStateProvider
+
 The next section, enclosed in the <switchStateProvider> tags, configures the method how the current switch states are aquired. Currently, the only fully supported mehtod is _netPollerOld_. In the following, the methods and neccesary parameters are outlined.
 
 ### netPollerOld
 
-Requires the parameter _profiluxAddress _ that can be obtained by using a web browser, accessing the Profilux Web Interface and noting the address displayed in the address bar of the browser. The parameter _switchGroup_
-points to the range of switches you are interested in. Possible values are "S1_S24" (switches 1 to 24), "S25_S49" and "S50_S74" (Note that the Profilux only supports 64 switches, so the last setting is not fully usable). It defaults to "S1_S24" if omitted. Example:
+Requires the parameter _profiluxAddress_ that can be obtained by using a web browser, accessing the Profilux Web Interface and noting the address displayed in the address bar of the browser. The parameter _switchGroup_
+points to the range of switches you are interested in. Possible values are "S1_S24" (switches 1 to 24), "S25_S49" and "S50_S74" (Note that the Profilux only supports 64 switches, so the last setting is not fully usable). It defaults to "S1_S24" if omitted. Only one of the groups can be used at the moment! Example:
 
 ```xml
 <switchStateProvider>
     <netPollerOld profiluxAddress="http://192.168.0.200" switchGroup="S1_S24"/>
 </switchStateProvider>
 ```
+
+## netPoller, gpioProvider, gpioProviderNoRoot
+> NOT supported
+Briefly, _netPoller_ relies on a new method of switch sampling introduced recently by GHL, but it should not be used because of performance reasons (slow and most likely causes high load for the Profilux). _gpioProvider..._ use the _wiringPi_ library to provide GPIO inputs of the Raspberry pi as "switches". This is currently in testing.
