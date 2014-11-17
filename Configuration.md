@@ -72,7 +72,7 @@ One of these groups is required for every switch you want to observe. The parame
 
 Below is a minimal example for thunderstorm sounds. It assumes that you set switch 20 in Profilux (PL) to function "thunderstorm" and switch 21 to "thunder". Two switches are highly recommended. Switch 20 provides a high sampling rate (half a second) during thunderstorms to provide timely thunder sounds after lightnings  or series of lightning. In order to not stress the PL with two many requests while thunderstorms are inactive, the default sampling rate is 5 seconds.
 
-After a series of lightnings, the tool will play back a random thunder sound, choosing another one if the selected one is still playing. In this example it is assumed that the audio files "...wav" are located in the "sounds" subfolder.
+After a series of lightnings, the tool will play back a random thunder sound. In this example it is assumed that the audio files "...wav" are located in the "sounds" subfolder.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"  ?>
