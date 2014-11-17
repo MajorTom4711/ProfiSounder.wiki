@@ -32,4 +32,4 @@ No soundfiles are included in the release. In the subfolder "sounds" that is inc
   * mp3
   * Vorbis (Ogg Vorbis)
 
-I recommend software like [Audacity](audacity.sourceforge.net/) for editing sound files, e.g., remove unwanted passages, or convert them to other formats
+I recommend software like http://audacity.sourceforge.net/ for editing sound files, e.g., remove unwanted passages, or convert them to other formats
