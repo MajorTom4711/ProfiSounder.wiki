@@ -70,9 +70,9 @@ One of these groups is required for every switch you want to observe. The parame
 
 ### Minimal Thunderstorm
 
-Below is a minimal example for thunderstorm sounds. It assumes that you set switch 20 in Profilux (PL) to function "thunderstorm" and switch 21 to "thunder". Two switches are highly recommended to provide timely thunder sound after "flashes" and not to miss some, i.e., high sampling rate while switch 20 is on and to not stress the PL with two many requests otherwise (default 5 seconds).
+Below is a minimal example for thunderstorm sounds. It assumes that you set switch 20 in Profilux (PL) to function "thunderstorm" and switch 21 to "thunder". Two switches are highly recommended. Switch 20 provides a high sampling rate (half a second) during thunderstorms to provide timely thunder sounds after lightnings  or series of lightning. In order to not stress the PL with two many requests while thunderstorms are inactive, the default sampling rate is 5 seconds.
 
-After "flashes", the tool will play back a random thunder sound, choosing another on if the selected one is still playing. In this example it is assumed that the audio files "...wav" are located in the "sounds" subfolder
+After a series of lightnings, the tool will play back a random thunder sound, choosing another one if the selected one is still playing. In this example it is assumed that the audio files "...wav" are located in the "sounds" subfolder.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"  ?>
@@ -96,7 +96,7 @@ After "flashes", the tool will play back a random thunder sound, choosing anothe
 ```
 ### Thunderstorm with background
 
-The example above can be extended with a looping "background" Rainfall / -storm etc. sound that is slowly fading in (during one minute) when the thunderstorm starts and faded out once it stops. For this purpose, the entry for switch 20 must be adapted, everything else stays the same. Looping endlessly is achieved by setting _loopCount_ attribute to a value smaller than 0. With this, it loops until it is actively stopped.
+The example above can be extended with a looping "background" Rainfall / -storm etc. sound that is slowly fading in (during one minute) when the thunderstorm starts and fades out once it stops. For this purpose, the entry for switch 20 must be adapted, everything else stays the same. Looping endlessly is achieved by setting the _loopCount_ attribute to a value smaller than 0. With this, it loops until it is actively stopped.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"  ?>
